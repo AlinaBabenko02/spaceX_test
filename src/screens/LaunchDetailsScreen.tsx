@@ -1,3 +1,3 @@
-export default function LaunchDetailsScreen() {
+export const LaunchDetailsScreen = () => {
   return <div>details</div>;
-}
+};
