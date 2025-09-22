@@ -6,7 +6,7 @@ import { useState } from "react";
 import Button from "@mui/material/Button";
 import { CalculateEnergyModal } from "../components/calculate-energy-modal/CalculateEnergyModal";
 
-export const LaunchesListScreen = () => {
+export const LaunchesScreen = () => {
   const { loading, error, data } = useQuery(GET_LAUNCHES);
 
   const [showCheckboxes, setShowCheckboxes] = useState<boolean>(false);
@@ -17,7 +17,7 @@ export const LaunchesListScreen = () => {
   const [selectedLaunches, setSelectedLaunches] = useState([]);
   const handleSelectLaunch = ({ ids }: GridRowSelectionModel) => {
     const selectedIDs = new Set(ids);
-    const selectedRowData = rows.filter((row) =>
+    const selectedRowData = data.launches.filter((row) =>
       selectedIDs.has(row.id.toString())
     );
     setSelectedLaunches(selectedRowData);
@@ -73,12 +73,14 @@ export const LaunchesListScreen = () => {
         checkboxSelection={showCheckboxes}
         sx={{ border: 0, display: "flex" }}
         onRowSelectionModelChange={handleSelectLaunch}
+        disableRowSelectionOnClick
       />
-      <CalculateEnergyModal
-        open={openModal}
-        onClose={() => setOpenModal(false)}
-        selectedLaunches={selectedLaunches}
-      />
+      {openModal && (
+        <CalculateEnergyModal
+          onClose={() => setOpenModal(false)}
+          selectedLaunches={selectedLaunches}
+        />
+      )}
     </div>
   );
 };
