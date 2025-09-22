@@ -4,6 +4,7 @@ import { DataGrid, type GridRowSelectionModel } from "@mui/x-data-grid";
 import { getDateFromUnix } from "../data/utils/date";
 import { useState } from "react";
 import Button from "@mui/material/Button";
+import { CalculateEnergyModal } from "../components/calculate-energy-modal/CalculateEnergyModal";
 
 export const LaunchesListScreen = () => {
   const { loading, error, data } = useQuery(GET_LAUNCHES);
@@ -21,6 +22,8 @@ export const LaunchesListScreen = () => {
     );
     setSelectedLaunches(selectedRowData);
   };
+
+  const [openModal, setOpenModal] = useState(false);
 
   const paginationModel = { page: 0, pageSize: 8 };
   const columns = [
@@ -51,7 +54,12 @@ export const LaunchesListScreen = () => {
           {showCheckboxes ? "Hide checkboxes" : "Select launches"}
         </Button>
         {!!selectedLaunches.length && (
-          <Button variant="contained" loading={loading} color="secondary">
+          <Button
+            variant="contained"
+            loading={loading}
+            color="secondary"
+            onClick={() => setOpenModal(true)}
+          >
             Calculate estimated total energy
           </Button>
         )}
@@ -65,6 +73,11 @@ export const LaunchesListScreen = () => {
         checkboxSelection={showCheckboxes}
         sx={{ border: 0, display: "flex" }}
         onRowSelectionModelChange={handleSelectLaunch}
+      />
+      <CalculateEnergyModal
+        open={openModal}
+        onClose={() => setOpenModal(false)}
+        selectedLaunches={selectedLaunches}
       />
     </div>
   );
