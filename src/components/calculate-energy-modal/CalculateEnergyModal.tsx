@@ -12,6 +12,7 @@ export const CalculateEnergyModal = ({
   selectedLaunches,
   onClose,
 }: CalculateEnergyModalProps) => {
+    
   const arrayOfMasses = selectedLaunches.map(
     (launch) => launch.rocket.rocket.mass.kg
   );

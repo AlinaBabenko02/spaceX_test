@@ -1,6 +1,6 @@
 import "./App.css";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
-import { LaunchesScreen } from "./screens/LaunchesScreen";
+import { LaunchesScreen } from "./screens/launches/Launches";
 import { Layout } from "./components/layout/Layout";
 
 function App() {
