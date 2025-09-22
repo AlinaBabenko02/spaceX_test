@@ -6,16 +6,13 @@ import { useState } from "react";
 import Button from "@mui/material/Button";
 
 export const LaunchesListScreen = () => {
-  const { loading, error, data } = useQuery(GET_LAUNCHES, {
-    variables: {
-      offset: 0,
-    },
-  });
+  const { loading, error, data } = useQuery(GET_LAUNCHES);
 
   const [showCheckboxes, setShowCheckboxes] = useState<boolean>(false);
   const toggleShowCheckboxes = () => {
     setShowCheckboxes(!showCheckboxes);
   };
+
   const [selectedLaunches, setSelectedLaunches] = useState([]);
   const handleSelectLaunch = ({ ids }: GridRowSelectionModel) => {
     const selectedIDs = new Set(ids);
@@ -41,7 +38,7 @@ export const LaunchesListScreen = () => {
       launch_success: launch.launch_success ? "yes" : "no",
     })) ?? [];
 
-  if (error) return <p>Error : {error.message}</p>;
+  if (error) return <p className="text-center">Error : {error.message}</p>;
 
   return (
     <div className="flex flex-col justify-between">
