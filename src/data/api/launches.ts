@@ -1,6 +1,8 @@
-import gql from 'graphql-tag';
+import type { TypedDocumentNode } from "@apollo/client";
+import gql from "graphql-tag";
+import type { Launch } from "../types/launches";
 
-export const GET_LAUNCHES = gql(`
+export const GET_LAUNCHES: TypedDocumentNode<{ launches: Launch[] }> = gql(`
 query getLaunches($limit: Int, $offset: Int, $sort: String, $order: String) {
   launches(limit: $limit, offset: $offset, sort: $sort, order: $order) {
     id
@@ -19,5 +21,4 @@ query getLaunches($limit: Int, $offset: Int, $sort: String, $order: String) {
   }
 
 }
-
 `);

@@ -5,6 +5,7 @@ import { getDateFromUnix } from "../data/utils/date";
 import { useState } from "react";
 import Button from "@mui/material/Button";
 import { CalculateEnergyModal } from "../components/calculate-energy-modal/CalculateEnergyModal";
+import type { Launch } from "../data/types/launches";
 
 export const LaunchesScreen = () => {
   const { loading, error, data } = useQuery(GET_LAUNCHES);
@@ -14,12 +15,11 @@ export const LaunchesScreen = () => {
     setShowCheckboxes(!showCheckboxes);
   };
 
-  const [selectedLaunches, setSelectedLaunches] = useState([]);
+  const [selectedLaunches, setSelectedLaunches] = useState<Launch[]>([]);
   const handleSelectLaunch = ({ ids }: GridRowSelectionModel) => {
     const selectedIDs = new Set(ids);
-    const selectedRowData = data.launches.filter((row) =>
-      selectedIDs.has(row.id.toString())
-    );
+    const selectedRowData =
+      data?.launches.filter((row) => selectedIDs.has(row.id.toString())) ?? [];
     setSelectedLaunches(selectedRowData);
   };
 

@@ -1,9 +1,10 @@
 import DialogTitle from "@mui/material/DialogTitle";
 import Dialog from "@mui/material/Dialog";
 import { getEstimatedEnergyRockets } from "../../data/utils/energy";
+import type { Launch } from "../../data/types/launches";
 
 export interface CalculateEnergyModalProps {
-  selectedLaunches: any;
+  selectedLaunches: Launch[];
   onClose: (value: string) => void;
 }
 
