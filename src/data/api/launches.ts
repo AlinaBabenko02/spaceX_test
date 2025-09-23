@@ -12,12 +12,14 @@ query getLaunches($limit: Int, $offset: Int, $sort: String, $order: String) {
     rocket {
       rocket_name
       rocket {
+      cost_per_launch
       active
         mass {
           kg
         }
       }
     }
+    
   }
 
 }

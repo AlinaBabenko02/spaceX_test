@@ -1,3 +1,5 @@
+import type { Rocket } from "./rockets";
+
 export interface Launch {
   id: string;
   launch_success: boolean;
@@ -5,11 +7,6 @@ export interface Launch {
   mission_name: string;
   rocket: {
     rocket_name: string;
-    rocket: {
-      active: boolean;
-      mass: {
-        kg: number;
-      };
-    };
+    rocket: Rocket
   };
 }

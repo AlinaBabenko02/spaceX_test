@@ -17,6 +17,8 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => (
         className="absolute h-28"
       />
     </div>
-    <div className="bg-white rounded w-[75vw] h-[75vh] mx-auto p-4">{children}</div>
+    <div className="bg-white rounded w-[75vw] h-[75vh] mx-auto p-4">
+      {children}
+    </div>
   </div>
 );
