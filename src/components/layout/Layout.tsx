@@ -1,6 +1,6 @@
 import type React from "react";
 import type { ReactNode } from "react";
-import { StarryBackground } from "../starry-background/StarryBackground";
+import { StarryBackground } from "./starry-background/StarryBackground";
 import { Menu } from "./Menu";
 
 interface LayoutProps {
