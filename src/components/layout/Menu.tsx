@@ -7,10 +7,10 @@ import {
   Divider,
 } from "@mui/material";
 import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
-import { useNavigate } from "react-router";
-
+import { useLocation, useNavigate } from "react-router";
 
 export const Menu = () => {
+  const location = useLocation();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -25,6 +25,8 @@ export const Menu = () => {
     navigate(path);
     handleClose();
   };
+
+  const isRouteOpen = (path: string) => location.pathname === path;
 
   return (
     <div>
@@ -42,7 +44,10 @@ export const Menu = () => {
         open={Boolean(anchorEl)}
         onClose={handleClose}
       >
-        <MenuItem onClick={() => handleNavigate("/launches")}>
+        <MenuItem
+          onClick={() => handleNavigate("/launches")}
+          disabled={isRouteOpen("/launches")}
+        >
           Launches
         </MenuItem>
 
@@ -51,10 +56,16 @@ export const Menu = () => {
         <ListSubheader disableSticky sx={{ color: "#001E5C" }}>
           Charts
         </ListSubheader>
-        <MenuItem onClick={() => handleNavigate("/charts/cost-per-launch")}>
+        <MenuItem
+          onClick={() => handleNavigate("/charts/cost-per-launch")}
+          disabled={isRouteOpen("/charts/cost-per-launch")}
+        >
           Costs per launch
         </MenuItem>
-        <MenuItem onClick={() => handleNavigate("/charts/success-per-rocket")}>
+        <MenuItem
+          onClick={() => handleNavigate("/charts/success-per-rocket")}
+          disabled={isRouteOpen("/charts/success-per-rocket")}
+        >
           Success per rocket
         </MenuItem>
       </MUIMenu>
